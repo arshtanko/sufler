@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' mediastream: blob:" />
+  <title>Суфлёр — разговор</title>
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body>
+  <div class="panel">
+    <header class="bar">
+      <span class="rec" id="rec" title="Идёт разговор"></span>
+      <span class="timer" id="timer">00:00</span>
+      <span class="title" id="title"></span>
+      <div class="bar-actions">
+        <label class="auto" title="Подсказывать сразу, когда собеседник задаёт вопрос">
+          <input type="checkbox" id="auto" /> <span>Авто</span>
+        </label>
+        <button class="ghost icon" id="pause" title="Пауза: не слушать">⏸</button>
+        <button class="ghost icon" id="toggle-transcript" title="Расшифровка">☰</button>
+        <button class="ghost icon" id="toggle-settings" title="Прозрачность">◐</button>
+        <button class="end" id="end">Завершить</button>
+      </div>
+    </header>
+
+    <div class="opacity-row hidden" id="settings-row">
+      <span class="faint">Прозрачность</span>
+      <input type="range" id="opacity" min="0.35" max="1" step="0.01" value="1" />
+    </div>
+
+    <div class="meters">
+      <div class="meter me"><span class="who">Я</span><span class="lvl"><i id="lvl-me"></i></span><span class="st" id="st-me">—</span></div>
+      <div class="meter them"><span class="who">Собеседник</span><span class="lvl"><i id="lvl-them"></i></span><span class="st" id="st-them">—</span></div>
+    </div>
+    <div class="quota hidden" id="quota"></div>
+    <div class="notice hidden" id="notice"></div>
+
+    <section class="hint-area" id="hint-area">
+      <div class="empty" id="empty">
+        <div class="empty-title">Слушаю разговор</div>
+        <div class="faint">Когда собеседник задаст вопрос, подсказка появится здесь. Или нажмите <kbd>⌘</kbd> <kbd>↩</kbd>.</div>
+      </div>
+      <article class="hint hidden" id="hint">
+        <div class="hint-head">
+          <span class="hint-kind" id="hint-kind"></span>
+          <span class="faint" id="hint-meta"></span>
+          <button class="ghost tiny" id="hint-stop">Стоп</button>
+          <button class="ghost tiny" id="hint-copy">Копировать</button>
+        </div>
+        <div class="md hint-body" id="hint-body"></div>
+      </article>
+      <div class="history" id="history"></div>
+    </section>
+
+    <section class="transcript-pane hidden" id="transcript-pane">
+      <div class="transcript" id="transcript"></div>
+    </section>
+
+    <footer class="composer">
+      <div class="quick">
+        <button data-kind="hint" title="⌘↩">Что сказать</button>
+        <button data-kind="followup">Что спросить</button>
+        <button data-kind="recap">Что я пропустил</button>
+        <button data-kind="screen" title="⌘⇧↩">Экран</button>
+      </div>
+      <form id="ask-form" class="ask">
+        <input id="ask" placeholder="Спросить у Суфлёра…" autocomplete="off" />
+        <button type="submit" class="primary">↩</button>
+      </form>
+    </footer>
+  </div>
+
+  <script src="md.js"></script>
+  <script src="audio.js"></script>
+  <script src="overlay.js"></script>
+</body>
+</html>

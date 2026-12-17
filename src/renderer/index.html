@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' mediastream:" />
+  <title>Суфлёр</title>
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.6A.5.5 0 0 1 6 18.2V15h.5A2.5 2.5 0 0 1 4 12.5v-7Zm4 2.75a.75.75 0 0 0 0 1.5h8a.75.75 0 0 0 0-1.5H8Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5H8Z"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">Суфлёр</div>
+          <div class="brand-sub">подсказки в разговоре</div>
+        </div>
+      </div>
+
+      <button id="new-brief" class="primary new-brief">+ Новый брифинг</button>
+
+      <div class="nav-label">Брифинги</div>
+      <nav id="brief-list" class="nav-list"></nav>
+
+      <div class="nav-label">История</div>
+      <nav id="session-list" class="nav-list"></nav>
+
+      <div class="sidebar-foot">
+        <div id="key-warning" class="key-warning hidden"></div>
+        <button id="open-settings" class="ghost nav-settings">⚙︎ Настройки</button>
+      </div>
+    </aside>
+
+    <main id="view" class="view"></main>
+  </div>
+
+  <template id="tpl-welcome">
+    <section class="welcome">
+      <h1>Подготовьтесь к разговору — Суфлёр подскажет по ходу</h1>
+      <p class="muted lead">Перед звонком соберите брифинг: цель, кто собеседник, ваши аргументы, резюме или описание вакансии. Во время разговора Суфлёр слушает обе стороны и подсказывает, что ответить, опираясь именно на ваш контекст.</p>
+      <ol class="steps">
+        <li><b>Брифинг.</b> Заполните поля и прикрепите документы (PDF, DOCX, TXT).</li>
+        <li><b>Подготовка.</b> Попросите ИИ разобрать брифинг: вероятные вопросы, возражения, первая фраза.</li>
+        <li><b>Разговор.</b> Нажмите «Начать» — появится плавающее окно. <kbd>⌘</kbd> <kbd>↩</kbd> — подсказка, <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>↩</kbd> — разобрать экран, <kbd>⌘</kbd> <kbd>\</kbd> — скрыть.</li>
+        <li><b>Итоги.</b> После разговора — резюме, договорённости и следующие шаги.</li>
+      </ol>
+      <button class="primary big" data-action="new">Создать первый брифинг</button>
+    </section>
+  </template>
+
+  <script src="md.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

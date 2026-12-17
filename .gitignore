@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+# compiled Core Audio helper: build with `npm run native`
+native/sufler-audiotap
+.DS_Store
+*.log
+.env
+.env.*

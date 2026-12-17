@@ -1,0 +1,42 @@
+{
+  "name": "sufler",
+  "productName": "Суфлёр",
+  "version": "0.1.0",
+  "description": "Real-time conversation copilot with pre-loaded context",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": {
+    "native": "swiftc -O -target $(uname -m)-apple-macos14.2 -o native/sufler-audiotap native/AudioTap.swift",
+    "prestart": "[ -x native/sufler-audiotap ] || npm run native || echo 'warning: native/sufler-audiotap not built, system audio falls back to getDisplayMedia'",
+    "start": "electron .",
+    "smoke": "SUFLER_SNAPSHOT=/tmp/sufler-smoke electron .",
+    "dist": "electron-builder --mac"
+  },
+  "build": {
+    "appId": "app.sufler.copilot",
+    "productName": "Sufler",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Суфлёр слушает ваш микрофон, чтобы расшифровывать разговор.",
+        "NSAudioCaptureUsageDescription": "Суфлёр записывает системный звук, чтобы слышать собеседника.",
+        "NSScreenCaptureUsageDescription": "Суфлёр делает снимок экрана по вашей команде, чтобы разобрать, что на нём."
+      }
+    }
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "mammoth": "^1.13.0",
+    "pdf-lib": "^1.17.1",
+    "pdf-parse": "^2.4.5",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  }
+}
